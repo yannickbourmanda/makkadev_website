@@ -1,0 +1,9 @@
+# robots.txt — MakkaDev
+# Remplacez l'adresse du plan de site ci-dessous par votre domaine réel
+# une fois le site déployé sur Netlify (voir README.md).
+
+User-agent: *
+Allow: /
+Disallow: /merci.html
+
+Sitemap: https://www.makkadev.example/sitemap.xml

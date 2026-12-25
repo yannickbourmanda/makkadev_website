@@ -1,0 +1,23 @@
+# En-têtes HTTP pour Netlify — MakkaDev
+# Documentation : https://docs.netlify.com/routing/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Ressources statiques (images, polices, icônes)
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+# Feuilles de style et scripts
+/css/*
+  Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=3600
+
+# Pages HTML : toujours revalider pour afficher les mises à jour
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
