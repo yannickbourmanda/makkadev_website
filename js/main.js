@@ -104,7 +104,9 @@
           flag.hidden = true;
         }
         if (status) {
-          status.textContent = entry.activeStatus || entry.status || "";
+          var activeText = entry.activeStatus || entry.status || "";
+          status.textContent = activeText;
+          status.hidden = !activeText;
         }
       } else {
         el.removeAttribute("href");
@@ -112,16 +114,15 @@
         el.removeAttribute("rel");
         el.classList.add("is-placeholder");
         el.setAttribute("aria-disabled", "true");
-        el.setAttribute("title", entry.placeholderStatus || "Lien à venir");
-        el.setAttribute(
-          "aria-label",
-          (entry.label || key) + " — " + (entry.placeholderStatus || "lien à venir")
-        );
+        el.removeAttribute("title");
+        el.setAttribute("aria-label", entry.label || key);
         if (flag) {
-          flag.hidden = false;
+          flag.hidden = true;
         }
         if (status) {
-          status.textContent = entry.placeholderStatus || "Lien à venir";
+          var placeholderText = entry.placeholderStatus || "";
+          status.textContent = placeholderText;
+          status.hidden = !placeholderText;
         }
       }
     });
@@ -150,13 +151,10 @@
         el.removeAttribute("rel");
         el.classList.add("is-placeholder");
         el.setAttribute("aria-disabled", "true");
-        el.setAttribute("title", "Lien à venir — URL à renseigner dans js/config.js");
-        el.setAttribute(
-          "aria-label",
-          el.dataset.placeholderLabel || "Lien à venir — URL à renseigner dans js/config.js"
-        );
+        el.removeAttribute("title");
+        el.removeAttribute("aria-label");
         if (flag) {
-          flag.hidden = false;
+          flag.hidden = true;
         }
       }
     });
@@ -418,6 +416,7 @@
       }
       if (lbCredit) {
         lbCredit.textContent = item.dataset.credit || "";
+        lbCredit.hidden = !lbCredit.textContent;
       }
       if (lbCounter) {
         lbCounter.textContent = pad(currentIndex + 1) + " / " + pad(currentItems.length);

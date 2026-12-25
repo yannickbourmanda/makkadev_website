@@ -6,8 +6,8 @@
  * le numéro WhatsApp et les liens vers les réseaux sociaux.
  *
  * RÉSEAUX SOCIAUX :
- * - Laissez url = "" tant que le lien officiel n'est pas connu : le site
- *   affiche alors un badge « à venir » et ne crée aucun lien factice.
+ * - Laissez url = "" tant que le lien officiel n'est pas renseigné :
+ *   aucun lien factice n'est créé.
  * - Pour activer un réseau, collez son URL complète, par exemple :
  *     facebook: { url: "https://www.facebook.com/nom-de-la-page", ... }
  *   puis enregistrez et rechargez les pages.
@@ -40,35 +40,35 @@ window.MAKKADEV_CONFIG = {
       label: "Facebook",
       url: "",
       ariaLabel: "MakkaDev sur Facebook",
-      placeholderStatus: "Lien à venir — page officielle non configurée",
+      placeholderStatus: "",
       activeStatus: "Visiter la page Facebook"
     },
     instagram: {
       label: "Instagram",
       url: "",
       ariaLabel: "MakkaDev sur Instagram",
-      placeholderStatus: "Lien à venir — compte non configuré",
+      placeholderStatus: "",
       activeStatus: "Visiter le compte Instagram"
     },
     linkedin: {
       label: "LinkedIn",
       url: "",
       ariaLabel: "MakkaDev sur LinkedIn",
-      placeholderStatus: "Lien à venir — page non configurée",
+      placeholderStatus: "",
       activeStatus: "Visiter la page LinkedIn"
     },
     whatsapp: {
       label: "WhatsApp",
       url: "https://wa.me/23585976997",
       ariaLabel: "Contacter MakkaDev sur WhatsApp",
-      placeholderStatus: "Lien à venir",
+      placeholderStatus: "",
       activeStatus: "Discuter sur WhatsApp"
     },
     email: {
       label: "E-mail",
       url: "mailto:makkadev.center@gmail.com",
       ariaLabel: "Envoyer un e-mail à MakkaDev",
-      placeholderStatus: "Lien à venir",
+      placeholderStatus: "",
       activeStatus: "Envoyer un e-mail"
     }
   },
